@@ -1,0 +1,24 @@
+<div class="container mt-4">
+  <h1><%= @list.name %></h1>
+
+  <% if @list.bookmarks.empty? %>
+    <p>This list has no movies yet.</p>
+  <% else %>
+    <div class="row">
+      <% @list.bookmarks.each do |bookmark| %>
+        <div class="col-6 col-md-3 mb-4">
+          <div class="card h-100">
+            <%= image_tag bookmark.movie.poster_url, class: "card-img-top", alt: bookmark.movie.title %>
+            <div class="card-body">
+              <h5 class="card-title"><%= bookmark.movie.title %></h5>
+              <p>⭐ <%= bookmark.movie.rating %></p>
+              <p class="card-text"><em><%= bookmark.comment %></em></p>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%= link_to "← Back to my lists", lists_path %>
+</div>

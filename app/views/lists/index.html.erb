@@ -1,0 +1,17 @@
+<div class="container mt-4">
+  <h1>My Watch Lists </h1>
+
+  <%= link_to "+ New list", new_list_path, class: "btn btn-primary mb-4" %>
+
+  <% if @lists.empty? %>
+    <p>You don't have any lists yet.</p>
+  <% else %>
+    <ul class="list-group">
+      <% @lists.each do |list| %>
+        <li class="list-group-item">
+          <%= link_to list.name, list_path(list) %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</div>
